@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Mariage Bwerevu & Amissa — 01 Janvier 2026</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#111111;
+      --muted:#666;
+      --line:#e9e6e2;
+
+      /* Terracotta palette (inspirée du moodboard) */
+      --t1:#b79266; /* sable */
+      --t2:#f3e4cf; /* crème */
+      --t3:#7b4a3f; /* terracotta foncé */
+      --t4:#4a2c2a; /* chocolat */
+      --t5:#c07b4a; /* terracotta orange */
+
+      --shadow: 0 14px 40px rgba(0,0,0,.10);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+
+    /* Layout */
+    .page{max-width: 560px; margin:0 auto; min-height:100vh;}
+    .section{padding:18px 16px;}
+    .divider{height:1px; background:var(--line); margin:18px 0;}
+
+    /* Top hero photo (remplace par ta photo) */
+    .hero{
+      position:relative;
+      height: 380px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      overflow:hidden;
+      background: linear-gradient(135deg, rgba(0,0,0,.15), rgba(0,0,0,.45)),
+                  url("assets/couple.jpg") center/cover no-repeat;
+      /* Si tu n’as pas la photo, laisse comme ça et tu verras un fond sombre */
+      background-color:#2c2c2c;
+    }
+    .heroOverlay{
+      position:absolute; inset:0;
+      display:flex;
+      align-items:flex-end;
+      padding:18px;
+      background: linear-gradient(180deg, rgba(0,0,0,.00) 45%, rgba(0,0,0,.55) 100%);
+    }
+    .monogram{
+      width: 112px; height:112px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.70);
+      display:grid; place-items:center;
+      color:#fff;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .monogram b{
+      font-size:44px; letter-spacing:1px;
+      font-family: "Times New Roman", Georgia, serif;
+    }
+
+    /* Titles */
+    .names{
+      text-align:center;
+      font-size:26px;
+      margin:14px 0 6px;
+      letter-spacing:.3px;
+    }
+    .subTitle{
+      text-align:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      font-size:15px;
+      color:var(--muted);
+      margin:0 0 10px;
+    }
+    .bigScript{
+      text-align:center;
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size:34px;
+      margin:6px 0 0;
+    }
+
+    /* Quote card */
+    .quote{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px;
+      background: #faf9f8;
+      box-shadow: var(--shadow);
+    }
+    .quote p{margin:0; line-height:1.45; color:#333}
+    .quote small{
+      display:block; margin-top:10px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--muted);
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      font-size:11px;
+    }
+
+    /* Calendar */
+    .calWrap{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px;
+      background:#fff;
+      box-shadow: var(--shadow);
+    }
+    .calTitle{
+      text-align:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      letter-spacing:2px;
+      font-weight:700;
+      margin:0 0 10px;
+    }
+    .calMonth{
+      text-align:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      font-weight:800;
+      letter-spacing:4px;
+      margin:0 0 8px;
+    }
+    .calGrid{
+      display:grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap:8px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      font-size:12px;
+      color:#333;
+      text-align:center;
+      align-items:center;
+    }
+    .dow{color:var(--muted); font-weight:700}
+    .day{
+      padding:8px 0;
+      border-radius:10px;
+      background:#fbfbfb;
+      border:1px solid #f0eeeb;
+    }
+    .day.blank{background:transparent; border:0}
+    .day.target{
+      position:relative;
+      background:#fff7ed;
+      border:1px solid rgba(192,123,74,.55);
+      font-weight:900;
+    }
+    .day.target::after{
+      content:"";
+      position:absolute; inset:-4px;
+      border-radius:14px;
+      border:2px solid rgba(192,123,74,.85);
+      pointer-events:none;
+    }
+
+    /* Moodboard */
+    .moodTitle{
+      text-align:center;
+      font-size:28px;
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      margin:0;
+    }
+    .moodSub{
+      text-align:center;
+      margin:6px 0 14px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--muted);
+    }
+    .palette{
+      display:flex; gap:10px; justify-content:center; align-items:flex-end;
+      padding:6px 0 2px;
+    }
+    .sw{
+      width:44px; height:140px;
+      border-radius:22px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.08);
+      border:1px solid rgba(0,0,0,.06);
+    }
+
+    /* Outfit blocks */
+    .outTitle{
+      text-align:center;
+      font-size:30px;
+      font-family:"Brush Script MT","Segoe Script",cursive;
+      margin:0 0 10px;
+    }
+    .outGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:10px;
+    }
+    .imgPh{
+      border-radius:16px;
+      background: linear-gradient(135deg, #f0f0f0, #e6e6e6);
+      border:1px solid var(--line);
+      overflow:hidden;
+      min-height: 130px;
+    }
+    .imgPh img{width:100%; height:100%; object-fit:cover; display:block;}
+    .caption{
+      margin-top:10px;
+      text-align:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    /* RSVP buttons */
+    .btns{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+    .btn{
+      text-decoration:none;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:#111;
+      text-align:center;
+      font-weight:800;
+      box-shadow: var(--shadow);
+    }
+    .btn.primary{
+      border-color: rgba(45,140,255,.35);
+      background: linear-gradient(135deg, rgba(45,140,255,.18), rgba(137,227,255,.18));
+    }
+
+    /* Footer note */
+    .thanks{
+      text-align:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:#333;
+      line-height:1.55;
+      font-size:14px;
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background:#faf9f8;
+      box-shadow: var(--shadow);
+    }
+    .small{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:10px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <!-- HERO PHOTO + MONOGRAMME -->
+    <header class="hero" aria-label="Photo des mariés">
+      <div class="heroOverlay">
+        <div class="monogram" title="Monogramme">
+          <b>B&A</b>
+        </div>
+      </div>
+    </header>
+
+    <!-- TITRE (comme le modèle) -->
+    <section class="section">
+      <div class="names"><b>Bwerevu</b> & <b>Amissa</b></div>
+      <div class="bigScript">Mariage Civil & Religieux</div>
+
+      <div class="divider"></div>
+
+      <div class="quote">
+        <p>“Aimer, ce n’est pas se regarder l’un l’autre, c’est regarder dans la même direction.”</p>
+        <small>Antoine de Saint-Exupéry</small>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- CALENDRIER -->
+      <div class="calWrap">
+        <div class="calMonth">JANVIER</div>
+        <p class="calTitle">01 • 01 • 2026</p>
+        <div class="calGrid" aria-label="Calendrier janvier 2026">
+          <div class="dow">Lun</div><div class="dow">Mar</div><div class="dow">Mer</div><div class="dow">Jeu</div><div class="dow">Ven</div><div class="dow">Sam</div><div class="dow">Dim</div>
+
+          <!-- Janvier 2026: le 1er est un jeudi -->
+          <div class="day blank"></div>
+          <div class="day blank"></div>
+          <div class="day blank"></div>
+          <div class="day target">1</div>
+          <div class="day">2</div>
+          <div class="day">3</div>
+          <div class="day">4</div>
+
+          <div class="day">5</div>
+          <div class="day">6</div>
+          <div class="day">7</div>
+          <div class="day">8</div>
+          <div class="day">9</div>
+          <div class="day">10</div>
+          <div class="day">11</div>
+
+          <div class="day">12</div>
+          <div class="day">13</div>
+          <div class="day">14</div>
+          <div class="day">15</div>
+          <div class="day">16</div>
+          <div class="day">17</div>
+          <div class="day">18</div>
+
+          <div class="day">19</div>
+          <div class="day">20</div>
+          <div class="day">21</div>
+          <div class="day">22</div>
+          <div class="day">23</div>
+          <div class="day">24</div>
+          <div class="day">25</div>
+
+          <div class="day">26</div>
+          <div class="day">27</div>
+          <div class="day">28</div>
+          <div class="day">29</div>
+          <div class="day">30</div>
+          <div class="day">31</div>
+          <div class="day blank"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="subTitle"><b>Lieu :</b> Pweto Lodge, Pweto</div>
+        <div class="subTitle"><b>Heure :</b> 10:00</div>
+
+        <div class="btns">
+          <a class="btn primary" id="mapsBtn" href="#" target="_blank" rel="noopener">🗺️ Ouvrir Maps</a>
+          <a class="btn" id="shareBtn" href="#">📲 Partager</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOODBOARD -->
+    <section class="section">
+      <div class="moodTitle">MoodBoard</div>
+      <div class="moodSub"><b>THÈME :</b> TERRACOTTA • Palette de couleurs</div>
+
+      <div class="palette" aria-label="Palette terracotta">
+        <div class="sw" style="background:var(--t1)"></div>
+        <div class="sw" style="background:var(--t2)"></div>
+        <div class="sw" style="background:var(--t3)"></div>
+        <div class="sw" style="background:var(--t4)"></div>
+        <div class="sw" style="background:var(--t5)"></div>
+      </div>
+
+      <div class="caption">Tenues recommandées selon le thème (exemples ci-dessous)</div>
+    </section>
+
+    <!-- OUTFIT WOMEN -->
+    <section class="section">
+      <div class="outTitle">Photo de la mariée</div>
+      <div class="outGrid">
+        <div class="imgPh"><img src="assets/women1.jpg" alt="Tenue femme 1" onerror="this.remove()"></div>
+        <div class="imgPh"><img src="assets/women2.jpg" alt="Tenue femme 2" onerror="this.remove()"></div>
+        <div class="imgPh"><img src="assets/women3.jpg" alt="Tenue femme 3" onerror="this.remove()"></div>
+      </div>
+    
+    </section>
+
+    <!-- OUTFIT MEN -->
+    <section class="section">
+      <div class="outTitle">Photos du futur marié</div>
+      <div class="outGrid">
+        <div class="imgPh"><img src="assets/men1.jpg" alt="Tenue homme 1" onerror="this.remove()"></div>
+        <div class="imgPh"><img src="assets/men2.jpg" alt="Tenue homme 2" onerror="this.remove()"></div>
+        <div class="imgPh"><img src="assets/men3.jpg" alt="Tenue homme 3" onerror="this.remove()"></div>
+      </div>
+     </section>
+
+    <!-- PROGRAMME (comme tu avais demandé) -->
+    <section class="section">
+      <div class="moodTitle">Programme</div>
+      <div class="moodSub">01 Janvier 2026 • Pweto Lodge</div>
+
+      <div class="quote">
+        <p><b>10:00</b> — Accueil des invités</p>
+        <p><b>11:00</b> — Cérémonie (civil & religieux)</p>
+        <p><b>12:30</b> — Photos & Cocktail</p>
+        <p><b>14:00</b> — Réception / Repas</p>
+        <p><b>16:30</b> — Ouverture du bal</p>
+        <p><b>18:00</b> — Découpe du gâteau</p>
+        <p><b>19:00</b> — Soirée dansante</p>
+        <small>Programme ajustable</small>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="btns">
+        <a class="btn primary" id="yesBtn" href="#" target="_blank" rel="noopener">✅ Je confirme (WhatsApp)</a>
+        <a class="btn" id="noBtn" href="#" target="_blank" rel="noopener">❌ Je ne peux pas</a>
+      </div>
+
+      <p class="subTitle" style="margin-top:10px;">
+        RSVP WhatsApp : <b id="rsvpTxt">+243 89 1800 597</b>
+      </p>
+    </section>
+
+    <!-- MESSAGE FIN (comme le modèle) -->
+    <section class="section">
+      <div class="thanks">
+        Nous sommes ravis de vous convier à notre mariage civil et religieux et vous remercions
+        chaleureusement de votre présence. Votre soutien et votre amour sont essentiels pour nous.
+        <div class="divider"></div>
+        <b>Merci d’avance de partager ce moment de bonheur avec nous !</b>
+        <div class="small">— Bwerevu & Amissa</div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0; padding-bottom:26px;">
+      <div class="subTitle">© Invitation Bwerevu et Amissa • Thème Terracotta</div>
+    </section>
+
+  </main>
+
+  <script>
+    // === Personnalisation rapide ===
+    const MAPS_QUERY = encodeURIComponent("Pweto Lodge, Pweto");
+    const WHATSAPP_NUMBER = "243891800597";
+
+    // Maps
+    document.getElementById("mapsBtn").href =
+      `https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}`;
+
+    // WhatsApp RSVP
+    const yesMsg = "Bonjour ! ✅ Je confirme ma présence au mariage de Bwerevu & Amissa (01/01/2026) à Pweto Lodge. Merci.";
+    const noMsg  = "Bonjour ! ❌ Je ne pourrai pas assister au mariage de Bwerevu & Amissa (01/01/2026). Merci.";
+    document.getElementById("yesBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(yesMsg)}`;
+    document.getElementById("noBtn").href  = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(noMsg)}`;
+    document.getElementById("rsvpTxt").textContent = "+" + WHATSAPP_NUMBER;
+
+    // Partage
+    const share = document.getElementById("shareBtn");
+    share.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const url = location.href;
+      try{
+        if(navigator.share){
+          await navigator.share({title: document.title, text: "Invitation mariage :", url});
+        } else {
+          alert("Partage non supporté ici. Copie le lien : " + url);
+        }
+      }catch(err){}
+    });
+  </script>
+</body>
+</html>
